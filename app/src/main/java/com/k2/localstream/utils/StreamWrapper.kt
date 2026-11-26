@@ -1,12 +1,14 @@
 package com.k2.localstream.utils
 
 import android.content.Context
+import com.pedro.common.AudioCodec
 import com.pedro.common.ConnectChecker
+import com.pedro.common.VideoCodec
 import com.pedro.encoder.input.sources.video.Camera1Source
 import com.pedro.encoder.input.sources.video.Camera2Source
 import com.pedro.extrasources.CameraXSource
 import com.pedro.library.base.StreamBase
-import com.pedro.library.generic.GenericStream
+import com.pedro.library.rtsp.RtspStream
 import com.pedro.library.util.QueueAwareBitrateAdapter
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -36,11 +38,11 @@ class StreamWrapperImpl @Inject constructor(
     val height = 480
     val vBitrate = 1200 * 1000
     private var rotation = 0
-    private val sampleRate = 32000
+    private val sampleRate = 48000
     private val isStereo = true
     private val aBitrate = 128 * 1000
 
-    internal lateinit var stream: GenericStream
+    internal lateinit var stream: RtspStream
 
     override val streamer: StreamBase
         get() = stream
@@ -68,8 +70,11 @@ class StreamWrapperImpl @Inject constructor(
         if (prepared) {
             return true
         }
-        stream = GenericStream(context, this).apply {
+        stream = RtspStream(context, this).apply {
             getGlInterface().autoHandleOrientation = true
+            // Set codecs BEFORE preparing encoders
+            setAudioCodec(AudioCodec.OPUS)
+            setVideoCodec(VideoCodec.H264)
         }
         val prepared = try {
             stream.prepareVideo(width, height, vBitrate, rotation = rotation, fps = 15, iFrameInterval = 1)

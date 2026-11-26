@@ -31,6 +31,10 @@ fun webRtcWatchUrl(pref: StreamPref): String {
     return "$VIEW_PROTOCOL://${pref.host}:${VIEW_PORT}/${pref.name}"
 }
 
+fun webRtcWatchUrl(pref: WatchPref): String {
+    return "$VIEW_PROTOCOL://${pref.host}:${VIEW_PORT}/${pref.name}"
+}
+
  const val mediamtxConfig =
     "{" +
             "  \"logLevel\": \"info\"," +
