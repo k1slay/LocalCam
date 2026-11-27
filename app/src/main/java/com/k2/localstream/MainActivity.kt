@@ -85,7 +85,11 @@ class MainActivity : ComponentActivity() {
             viewModel.streamWrapper.stop(release = true)
         }
         viewModel.streamWrapper.stop(release = true)
-        Mediamtx.stopServer()
+        runCatching {
+            if (viewModel.streamPreferences.value.internalServer) {
+                Mediamtx.stopServer()
+            }
+        }
     }
 
 }
