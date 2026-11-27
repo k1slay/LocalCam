@@ -34,9 +34,9 @@ class StreamWrapperImpl @Inject constructor(
     private val logger: Logger,
 ) : StreamWrapper, ConnectChecker {
 
-    val width = 640
-    val height = 480
-    val vBitrate = 1200 * 1000
+    val width = 1280
+    val height = 720
+    val vBitrate = 2_000 * 1000
     private var rotation = 0
     private val sampleRate = 48000
     private val isStereo = true
@@ -77,7 +77,7 @@ class StreamWrapperImpl @Inject constructor(
             setVideoCodec(VideoCodec.H264)
         }
         val prepared = try {
-            stream.prepareVideo(width, height, vBitrate, rotation = rotation, fps = 15, iFrameInterval = 1)
+            stream.prepareVideo(width, height, vBitrate, rotation = rotation, fps = 24, iFrameInterval = 1)
                     && stream.prepareAudio(sampleRate, isStereo, aBitrate)
         } catch (_: IllegalArgumentException) {
             false

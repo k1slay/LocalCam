@@ -61,7 +61,7 @@ dependencies {
     implementation(libs.androidx.compose.material.icons.core)
     implementation(libs.androidx.compose.material.icons.extended)
     ksp(libs.hilt.compiler)
-    //implementation(files("src/main/libs/mediamtx-server-1.4.2.aar"))
+    implementation(files("src/main/libs/mediamtx-server-1.4.2.aar"))
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)

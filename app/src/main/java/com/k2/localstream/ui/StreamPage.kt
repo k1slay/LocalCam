@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import com.k2.localstream.LocalNavController
 import com.k2.localstream.StreamViewModel
 import com.k2.localstream.utils.NavGraph
+import com.k2.localstream.utils.rtspWatchUrl
 import com.k2.localstream.utils.webRtcWatchUrl
 
 @Composable
@@ -41,7 +42,7 @@ fun StreamPage(
     val streaming by viewModel.streamWrapper.isStreaming.collectAsState()
     val navController = LocalNavController.current
     val context = LocalContext.current
-    val prefs by viewModel.preferences.collectAsState()
+    val prefs by viewModel.streamPreferences.collectAsState()
 
     val url = prefs.toUrl
 
@@ -69,7 +70,12 @@ fun StreamPage(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text("Watch at ", modifier = Modifier)
-                Text(webRtcWatchUrl(prefs), modifier = Modifier)
+                val watchUrl = if (prefs.internalServer) {
+                    rtspWatchUrl(context, prefs)
+                } else {
+                    webRtcWatchUrl(prefs)
+                }
+                Text(watchUrl, modifier = Modifier)
             }
         }
         Row(

@@ -27,7 +27,7 @@ import kotlinx.coroutines.launch
 fun WatchPreferencePage(viewModel: StreamViewModel) {
 
     val navController = LocalNavController.current
-    val prefs = viewModel.preferences.collectAsState()
+    val prefs = viewModel.watchPreferences.collectAsState()
 
     Column(
         modifier = Modifier
@@ -54,21 +54,21 @@ fun WatchPreferencePage(viewModel: StreamViewModel) {
         PrefText("RTSP Host (server)")
         PrefEditor(prefs.value.host, label = "Host") { newHost ->
             viewModel.viewModelScope.launch {
-                viewModel.streamPrefStore.setWatchHost(newHost)
+                viewModel.prefStore.setWatchHost(newHost)
             }
         }
         // Port (server)
         PrefText("RTSP watch port")
         PrefEditor(prefs.value.port, label = "Port") { newPort ->
             viewModel.viewModelScope.launch {
-                viewModel.streamPrefStore.setWatchPort(newPort)
+                viewModel.prefStore.setWatchPort(newPort)
             }
         }
         // Name
         PrefText("RTSP watch Name")
         PrefEditor(prefs.value.name, label = "Name") { newName ->
             viewModel.viewModelScope.launch {
-                viewModel.streamPrefStore.setWatchName(newName)
+                viewModel.prefStore.setWatchName(newName)
             }
         }
     }

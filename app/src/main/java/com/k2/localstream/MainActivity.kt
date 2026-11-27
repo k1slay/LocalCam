@@ -18,9 +18,11 @@ import androidx.navigation.NavController
 import com.k2.localstream.ui.NavHost
 import com.k2.localstream.ui.PermissionState
 import com.k2.localstream.ui.theme.LocalStreamTheme
+import com.k2.localstream.utils.readAssetAsString
 import com.k2.localstream.utils.toast
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
+import mediamtx.Mediamtx
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -43,13 +45,26 @@ class MainActivity : ComponentActivity() {
             }
         }
 
+        lifecycleScope.launch {
+            this@MainActivity.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.streamPreferences.collect { streamPrefs ->
+                    if (streamPrefs.internalServer) {
+                        val config = readAssetAsString("mediamtx.json")
+                        Mediamtx.startServer("", config)
+                    }
+                }
+            }
+        }
+
         enableEdgeToEdge()
         setContent {
             LocalStreamTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Box(modifier = Modifier
-                        .fillMaxSize()
-                        .padding(innerPadding)) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(innerPadding)
+                    ) {
                         NavHost(viewModel = viewModel)
                     }
                 }
@@ -70,6 +85,7 @@ class MainActivity : ComponentActivity() {
             viewModel.streamWrapper.stop(release = true)
         }
         viewModel.streamWrapper.stop(release = true)
+        Mediamtx.stopServer()
     }
 
 }

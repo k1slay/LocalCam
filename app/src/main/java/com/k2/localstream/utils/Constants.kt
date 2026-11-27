@@ -1,6 +1,7 @@
 package com.k2.localstream.utils
 
 import android.Manifest
+import android.content.Context
 import android.os.Build
 
 internal fun String.toReadablePermission(): String {
@@ -31,8 +32,13 @@ fun webRtcWatchUrl(pref: StreamPref): String {
     return "$VIEW_PROTOCOL://${pref.host}:${VIEW_PORT}/${pref.name}"
 }
 
+fun rtspWatchUrl(context: Context, pref: StreamPref): String {
+    val ip = getLocalIpAddress(context) ?: "localhost"
+    return "$STREAM_PROTOCOL://${ip}:${pref.port}/${pref.name}"
+}
+
 fun webRtcWatchUrl(pref: WatchPref): String {
-    return "$VIEW_PROTOCOL://${pref.host}:${VIEW_PORT}/${pref.name}"
+    return "$VIEW_PROTOCOL://${pref.host}:${pref.port}/${pref.name}"
 }
 
  const val mediamtxConfig =

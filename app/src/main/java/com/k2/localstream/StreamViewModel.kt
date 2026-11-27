@@ -23,20 +23,20 @@ import javax.inject.Inject
 @HiltViewModel
 class StreamViewModel @Inject constructor(
     val streamWrapper: StreamWrapper,
-    val streamPrefStore: StreamPrefStore,
+    val prefStore: StreamPrefStore,
     val logger: Logger,
 ) : ViewModel() {
 
     val permissionState: StateFlow<PermissionState>
         field = MutableStateFlow<PermissionState>(PermissionState.Checking)
 
-    val preferences: StateFlow<StreamPref> = streamPrefStore.streamPrefs.stateIn(
+    val streamPreferences: StateFlow<StreamPref> = prefStore.streamPrefs.stateIn(
         scope = viewModelScope,
         started = SharingStarted.Lazily,
         initialValue = StreamPref.DEFAULT,
     )
 
-    val watchPreferences: StateFlow<WatchPref> = streamPrefStore.watchPrefs.stateIn(
+    val watchPreferences: StateFlow<WatchPref> = prefStore.watchPrefs.stateIn(
         scope = viewModelScope,
         started = SharingStarted.Lazily,
         initialValue = WatchPref.DEFAULT,
